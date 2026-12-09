@@ -230,6 +230,174 @@
   #gamePrompt.visible { display: block; }
   .game-hud-help { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
     max-width: calc(100vw - 24px); color: var(--muted); font-size: 10px; white-space: nowrap; }
+
+  /* ---- компактная раскладка для телефонов ---- */
+  @media (max-width: 760px) {
+    #left {
+      top: calc(8px + env(safe-area-inset-top));
+      left: 8px;
+      width: calc(100vw - 16px);
+      max-height: calc(100vh - 220px);
+      max-height: calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      padding: 12px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    #info {
+      left: 8px;
+      right: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      width: auto;
+      padding: 10px 12px;
+    }
+    #info .num { font-size: 18px; }
+    #legend, #help { display: none !important; }
+    #ctorPanel {
+      left: 8px;
+      right: 8px;
+      bottom: calc(128px + env(safe-area-inset-bottom));
+      width: auto;
+      max-width: none;
+      max-height: calc(100dvh - 150px);
+      overflow-y: auto;
+      transform: none;
+    }
+    body:has(#ctorPanel.on) #left,
+    body:has(#ctorPanel.on) #info { display: none !important; }
+    body:has(#ctorPanel.on) #ctorPanel {
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+
+    #gameMiniMap, .game-hud-help { display: none !important; }
+    #gameHud {
+      max-height: 30dvh;
+      overflow-y: auto;
+      gap: 5px;
+      padding: calc(6px + env(safe-area-inset-top)) 8px 8px;
+    }
+    #gamePrompt {
+      top: calc(30dvh + 12px + env(safe-area-inset-top));
+      right: 8px;
+      bottom: auto;
+      left: 8px;
+      width: auto;
+      max-width: none;
+      transform: none;
+      font-size: 12px;
+    }
+    #gameMenu, #gameExhibit, #gameNav {
+      padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .game-card, .game-exhibit-card, .game-nav-card {
+      width: 100%;
+      max-width: none;
+      max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      padding: clamp(12px, 4vw, 18px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .game-modes { gap: 6px; margin: 10px 0; }
+    .game-modes label { padding: 9px; }
+    .game-view-options { gap: 8px; margin: 10px 0; padding: 8px; }
+    .game-actions button, .game-teleports button { min-height: 44px; }
+    #gameNavMapCanvas { height: clamp(130px, 28dvh, 220px); }
+
+    .ed-top {
+      max-height: 30dvh;
+      overflow-y: auto;
+      align-content: flex-start;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 4px;
+      padding: 6px;
+      overscroll-behavior: contain;
+    }
+    .ed-title, .ed-floors, .ed-tools, .ed-actions { flex: 0 0 100%; justify-content: flex-start; }
+    .ed-tools { gap: 4px; }
+    .ed-top button { min-height: 40px; padding: 6px 7px; }
+    .ed-palette, .ed-props {
+      top: calc(30dvh + 8px);
+      width: calc(50vw - 16px);
+      max-height: min(30dvh, calc(100dvh - 30dvh - 110px));
+      padding: 8px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .ed-palette { left: 8px; }
+    .ed-props { right: 8px; left: auto; }
+    .ed-props label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .ed-props input { width: 100%; min-width: 0; }
+    .ed-status {
+      right: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      left: 8px;
+      max-width: none;
+      padding: 6px 8px;
+      text-align: center;
+    }
+  }
+  @media (max-width: 420px) {
+    .touch-joy { left: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); width: 112px; height: 112px; }
+    .touch-thumb { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+    .touch-btns {
+      right: 8px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      width: clamp(106px, 35vw, 118px);
+      gap: 6px;
+    }
+    .touch-btns button {
+      width: clamp(106px, 35vw, 118px);
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px;
+      font-size: 13px;
+    }
+    .touch-floors { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .touch-floors button { width: auto; min-width: 0; padding: 6px 2px; font-size: 11px; line-height: 1.15; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    #left {
+      top: calc(8px + env(safe-area-inset-top));
+      left: 8px;
+      width: min(300px, 42vw);
+      max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    }
+    #info {
+      right: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      left: auto;
+      width: min(300px, 42vw);
+    }
+    #ctorPanel {
+      right: 8px;
+      bottom: calc(128px + env(safe-area-inset-bottom));
+      left: auto;
+      width: min(300px, 42vw);
+      max-width: none;
+    }
+    body:has(#ctorPanel.on) #left,
+    body:has(#ctorPanel.on) #info { display: none !important; }
+    body:has(#ctorPanel.on) #ctorPanel {
+      right: 8px;
+      bottom: calc(8px + env(safe-area-inset-bottom));
+      left: 8px;
+      width: auto;
+      max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      transform: none;
+    }
+    #gameHud { max-height: 30dvh; }
+    #gamePrompt { top: calc(30dvh + 8px + env(safe-area-inset-top)); }
+    #gameNavMapCanvas { height: clamp(120px, 24dvh, 180px); }
+    .ed-top { max-height: 32dvh; }
+    .ed-palette, .ed-props {
+      top: calc(32dvh + 8px);
+      max-height: min(34dvh, calc(100dvh - 32dvh - 100px));
+    }
+  }
 </style>
 </head>
 <body>
